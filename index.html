@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Hafsa Ouanad | Big Data & IA</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-main: #050816;
+      --bg-alt: #0b1020;
+      --card-bg: rgba(10, 18, 40, 0.95);
+      --primary: #1e88e5;       /* Bleu technologique */
+      --primary-soft: #64b5f6;  /* Bleu clair */
+      --text-main: #e3f2fd;
+      --text-muted: #90a4ae;
+      --border-subtle: rgba(100, 181, 246, 0.3);
+      --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.65);
+      --radius-lg: 18px;
+      --radius-pill: 999px;
+      --transition-fast: 0.25s ease;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Poppins", system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 0% 0%, rgba(100, 181, 246, 0.15) 0, transparent 55%),
+        radial-gradient(circle at 100% 100%, rgba(30, 136, 229, 0.2) 0, transparent 55%),
+        linear-gradient(135deg, #020617 0%, #020617 40%, #020924 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    
+    /* Layout */
+    .container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
+    .section { padding: 4.5rem 0; }
+    .section + .section { border-top: 1px solid rgba(255, 255, 255, 0.02); }
+
+    .section-title { font-size: 1.7rem; font-weight: 600; margin-bottom: 0.75rem; display: inline-flex; align-items: center; gap: 0.5rem; }
+    .section-title span.badge {
+      font-size: 0.7rem; text-transform: uppercase; padding: 0.2rem 0.7rem; border-radius: 999px;
+      border: 1px solid rgba(100, 181, 246, 0.4); background: rgba(13, 71, 161, 0.2); color: var(--primary-soft);
+    }
+    .section-subtitle { font-size: 0.95rem; color: var(--text-muted); max-width: 520px; margin-bottom: 2.2rem; }
+
+    .grid { display: grid; gap: 1.8rem; }
+    @media (min-width: 768px) { .grid-2 { grid-template-columns: 1fr 1fr; align-items: start; } }
+
+    .card {
+      background: var(--card-bg); border-radius: var(--radius-lg); border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-soft); padding: 1.6rem; position: relative; overflow: hidden;
+    }
+
+    /* Elements */
+    .pill {
+      display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.3rem 0.8rem;
+      border-radius: var(--radius-pill); border: 1px solid rgba(148, 163, 184, 0.4);
+      font-size: 0.75rem; color: var(--text-muted);
+    }
+    .pill-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--primary-soft); box-shadow: 0 0 12px rgba(100, 181, 246, 0.8); }
+    .pill-strong { border-color: rgba(100, 181, 246, 0.7); color: var(--primary-soft); background: rgba(13, 71, 161, 0.45); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+      padding: 0.7rem 1.4rem; border-radius: var(--radius-pill); border: 1px solid transparent;
+      font-size: 0.9rem; font-weight: 500; cursor: pointer; transition: transform 0.2s;
+    }
+    .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-soft)); color: #0b1020; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(33, 150, 243, 0.4); }
+    .btn-ghost { border: 1px solid rgba(148, 163, 184, 0.4); background: rgba(15, 23, 42, 0.9); color: var(--text-muted); }
+    .btn-ghost:hover { border-color: var(--primary-soft); color: var(--primary-soft); transform: translateY(-2px); }
+
+    /* Navbar */
+    .navbar-wrapper { position: sticky; top: 0; z-index: 30; backdrop-filter: blur(12px); background: rgba(2, 6, 23, 0.85); border-bottom: 1px solid rgba(15, 23, 42, 0.9); }
+    .navbar { display: flex; align-items: center; justify-content: space-between; padding: 0.7rem 1.5rem; max-width: 1100px; margin: 0 auto; }
+    .logo { font-weight: 600; text-transform: uppercase; font-size: 0.85rem; }
+    .logo span { color: var(--primary-soft); }
+    .nav-links { display: flex; gap: 1.2rem; list-style: none; font-size: 0.8rem; text-transform: uppercase; }
+    .nav-toggle { display: none; background: none; border: none; cursor: pointer; }
+    .nav-toggle span { display: block; width: 22px; height: 2px; background: white; margin: 4px 0; }
+
+    /* Hero */
+    .hero { min-height: 85vh; display: flex; align-items: center; position: relative; }
+    .hero-heading { font-size: clamp(2.3rem, 4vw, 3rem); line-height: 1.1; margin-bottom: 0.8rem; }
+    .hero-heading span.accent { background: linear-gradient(135deg, var(--primary-soft), #bbdefb); -webkit-background-clip: text; color: transparent; }
+    .hero-tagline { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.2em; color: var(--primary-soft); margin-bottom: 1rem; display: flex; align-items: center; }
+    .hero-typewriter { color: var(--primary-soft); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1.5rem; min-height: 1.4em; }
+
+    /* Skills */
+    .skills-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+    .skill-bar { height: 6px; background: rgba(255,255,255,0.1); border-radius: 10px; overflow: hidden; margin-top: 5px; }
+    .skill-progress { height: 100%; background: var(--primary-soft); width: 0; transition: width 1s; }
+    
+    /* Timeline */
+    .timeline { display: grid; gap: 1.5rem; }
+    .timeline-item { position: relative; padding-left: 1.2rem; border-left: 2px solid rgba(100, 181, 246, 0.3); }
+    .timeline-item::before { content: ""; position: absolute; left: -5px; top: 5px; width: 8px; height: 8px; border-radius: 50%; background: var(--primary-soft); }
+    .timeline-item-title { font-weight: 600; font-size: 0.95rem; }
+    .timeline-item-meta { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.4rem; }
+    .timeline-item-body ul { margin-left: 1rem; font-size: 0.85rem; color: #cbd5f5; }
+
+    /* Tags */
+    .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+    .tag { font-size: 0.7rem; padding: 0.2rem 0.5rem; border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; color: var(--text-muted); }
+    .tag-strong { border-color: var(--primary-soft); color: var(--primary-soft); background: rgba(30, 136, 229, 0.1); }
+
+    /* Animations */
+    .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease; }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 768px) {
+      .nav-links { position: fixed; inset: 60px 1rem auto; flex-direction: column; background: #020617; padding: 1.5rem; border: 1px solid #1e3a8a; border-radius: 1rem; display: none; }
+      .nav-links.open { display: flex; }
+      .nav-toggle { display: block; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="navbar-wrapper">
+    <header class="navbar">
+      <div class="logo"><span>Hafsa</span> Ouanad</div>
+      <button class="nav-toggle"><span></span><span></span><span></span></button>
+      <ul class="nav-links">
+        <li><a href="#about">À propos</a></li>
+        <li><a href="#skills">Compétences</a></li>
+        <li><a href="#projects">Projets</a></li>
+        <li><a href="#experience">Expérience</a></li>
+        <li><a href="#education">Formation</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </header>
+  </div>
+
+  <section class="hero">
+    <div class="container">
+      <div class="grid grid-2" style="align-items:center;">
+        <div class="reveal">
+          <div class="hero-tagline"><span class="pill-dot" style="margin-right:10px;"></span> Big Data · IA · Data Science</div>
+          <h1 class="hero-heading">Hafsa <span class="accent">Ouanad</span></h1>
+          <p class="section-subtitle">Étudiante ingénieure passionnée par le Machine Learning, l'analyse de données et l'innovation technologique.</p>
+          <div class="hero-typewriter" data-text="Open to Work: Stage PFE & Collaboration"></div>
+          
+          <div class="tags" style="gap:1rem;">
+            <a href="#contact" class="btn btn-primary">Me contacter 📩</a>
+            <a href="cv.pdf" download class="btn btn-ghost">Télécharger CV 📄</a>
+          </div>
+
+          <div style="margin-top:2rem;">
+            <span class="pill pill-strong"><span class="pill-dot"></span> Recherche Stage PFE</span>
+            <span class="pill">Rabat / Salé, Maroc</span>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <div class="card" style="background: radial-gradient(circle at top right, rgba(30, 136, 229, 0.15), rgba(5, 8, 22, 0.95));">
+            <h3 style="font-size:1.2rem; margin-bottom:0.5rem;">Profil Rapide</h3>
+            <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:1rem;">Ingénieure Big Data & IA (ENSA Tétouan)</p>
+            <div style="display:grid; gap:0.5rem; font-size:0.85rem; color:#cbd5f5;">
+              <div>⚡ Deep Learning (CNN, LSTM, Transformers)</div>
+              <div>📊 Business Intelligence (Power BI, Snowflake)</div>
+              <div>💾 Big Data (Hadoop, Spark, Kafka)</div>
+              <div>💻 Dev (Python, SQL, Java)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="section">
+    <div class="container">
+      <div class="reveal">
+        <h2 class="section-title">À propos <span class="badge">Profil</span></h2>
+        <div class="grid grid-2">
+          <div class="card">
+            <p style="color:#cbd5f5; font-size:0.9rem; margin-bottom:1rem;">
+              Actuellement en dernière année du cycle d'ingénieur à l'<strong>ENSA Tétouan</strong>, je combine une solide expertise technique en IA avec une vision orientée vers la résolution de problèmes réels.
+            </p>
+            <p style="color:#cbd5f5; font-size:0.9rem;">
+              Je suis motivée par l'innovation et je cherche à transformer des données complexes en décisions stratégiques claires.
+            </p>
+            <div class="tags" style="margin-top:1rem;">
+              <span class="tag tag-strong">Data Scientist</span>
+              <span class="tag">Machine Learning Engineer</span>
+            </div>
+          </div>
+          <div class="card">
+            <h3 style="font-size:1rem; margin-bottom:0.5rem;">Langues</h3>
+            <div class="tags">
+              <span class="tag">Arabe (Maternel)</span>
+              <span class="tag">Français (Courant)</span>
+              <span class="tag">Anglais (Intermédiaire)</span>
+            </div>
+            <h3 style="font-size:1rem; margin-top:1.5rem; margin-bottom:0.5rem;">Certifications</h3>
+            <p style="font-size:0.85rem; color:var(--text-muted);">Tableau, Power BI, SQL, Python (Coursera & Udemy)</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="section">
+    <div class="container">
+      <div class="reveal">
+        <h2 class="section-title">Compétences <span class="badge">Tech Stack</span></h2>
+        <div class="grid grid-2">
+          <div class="card">
+            <h3 style="font-size:1rem; margin-bottom:1rem; color:var(--primary-soft);">IA & Machine Learning</h3>
+            <div class="skills-grid">
+              <div>
+                <div style="font-size:0.85rem;">Deep Learning (TensorFlow/Keras)</div>
+                <div class="skill-bar"><div class="skill-progress" style="width:85%"></div></div>
+              </div>
+              <div>
+                <div style="font-size:0.85rem;">NLP & LLMs</div>
+                <div class="skill-bar"><div class="skill-progress" style="width:80%"></div></div>
+              </div>
+              <div>
+                <div style="font-size:0.85rem;">Computer Vision (OpenCV)</div>
+                <div class="skill-bar"><div class="skill-progress" style="width:75%"></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <h3 style="font-size:1rem; margin-bottom:1rem; color:var(--primary-soft);">Big Data & Outils</h3>
+            <div class="skills-grid">
+              <div>
+                <div style="font-size:0.85rem;">Hadoop / Spark / Kafka</div>
+                <div class="skill-bar"><div class="skill-progress" style="width:80%"></div></div>
+              </div>
+              <div>
+                <div style="font-size:0.85rem;">SQL / NoSQL / Snowflake</div>
+                <div class="skill-bar"><div class="skill-progress" style="width:90%"></div></div>
+              </div>
+              <div>
+                <div style="font-size:0.85rem;">Power BI / Dash</div>
+                <div class="skill-bar"><div class="skill-progress" style="width:85%"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="section">
+    <div class="container">
+      <div class="reveal">
+        <h2 class="section-title">Projets <span class="badge">Portfolio</span></h2>
+        <div class="grid grid-2">
+          <div class="card">
+            <div class="timeline">
+              <div class="timeline-item">
+                <div class="timeline-item-title">AGRISCAN 4.0 - Agriculture Intelligente</div>
+                <div class="timeline-item-meta">IoT · Drones · IA · Dashboard</div>
+                <div class="timeline-item-body">
+                  <ul>
+                    <li>Pipeline de veille technologique pour l'Agriculture 4.0.</li>
+                    <li>Analyse temps réel de données multisources (IoT/Drones).</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-item-title">DarijaFlow - NLP Marocain</div>
+                <div class="timeline-item-meta">Transformers · Speech-to-Text</div>
+                <div class="timeline-item-body">
+                  <ul>
+                    <li>Classification et traduction du dialecte marocain.</li>
+                    <li>Utilisation d'architectures avancées (BERT/RNN).</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="timeline">
+              <div class="timeline-item">
+                <div class="timeline-item-title">Prédiction Boursière</div>
+                <div class="timeline-item-meta">CNN · LSTM · Finance</div>
+                <div class="timeline-item-body">
+                  <ul>
+                    <li>Prédiction de l'indice Nifty 50 avec modèles hybrides.</li>
+                    <li>Transformation de séries temporelles en images 2D.</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-item-title">Détection d'Émotions</div>
+                <div class="timeline-item-meta">Computer Vision · Temps Réel</div>
+                <div class="timeline-item-body">
+                  <ul>
+                    <li>Système de reconnaissance faciale des émotions avec OpenCV.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" class="section">
+    <div class="container">
+      <div class="reveal">
+        <h2 class="section-title">Expériences <span class="badge">Stages</span></h2>
+        <div class="card reveal">
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-item-title">Stage PFA - ONCF (Office National des Chemins de Fer)</div>
+              <div class="timeline-item-meta">Rabat Agdal · Juil 2025 - Sept 2025</div>
+              <div class="timeline-item-body">
+                <ul>
+                  <li>Conception d'un dashboard interactif (Python Dash) intégrant BI et Analytics.</li>
+                  <li>Développement de modules NLP pour l'analyse de satisfaction client.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-item-title">Stage d'Observation - OCP Group</div>
+              <div class="timeline-item-meta">Safi · Août 2024 - Sept 2024</div>
+              <div class="timeline-item-body">
+                <ul>
+                  <li>Création d'un dashboard temps réel pour le suivi des processus industriels.</li>
+                  <li>Analyse des capteurs de performance.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education" class="section">
+    <div class="container">
+      <div class="reveal">
+        <h2 class="section-title">Formation <span class="badge">Parcours</span></h2>
+        <div class="card reveal">
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-item-title">Cycle d'Ingénieur Big Data & IA</div>
+              <div class="timeline-item-meta">ENSA Tétouan · 2023 - 2026</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-item-title">Cycle Préparatoire Intégré</div>
+              <div class="timeline-item-meta">ENSA Tétouan · 2021 - 2023</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-item-title">Baccalauréat Sciences Physiques</div>
+              <div class="timeline-item-meta">Lycée Ahmed Chawki, Salé · 2021</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <div class="container">
+      <div class="reveal">
+        <h2 class="section-title">
+          Contact
+          <span class="badge">Me joindre</span>
+        </h2>
+        <p class="section-subtitle">
+          À la recherche d'un stage de fin d'études ou d'une collaboration ? Retrouvez-moi sur les réseaux ou par email.
+        </p>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="reveal">
+          <div class="card">
+            <div class="skill-group-title">Coordonnées</div>
+            <dl style="font-size:0.9rem; color:var(--text-muted); display:grid; grid-template-columns:auto 1fr; gap:0.5rem 1rem;">
+              <dt style="color:#cbd5f5; font-weight:500;">Email</dt>
+              <dd><a href="mailto:ouanadhafsa@gmail.com">ouanadhafsa@gmail.com</a></dd>
+
+              <dt style="color:#cbd5f5; font-weight:500;">Tél</dt>
+              <dd><a href="tel:+212701197785">+212 701 197 785</a></dd>
+
+              <dt style="color:#cbd5f5; font-weight:500;">Lieu</dt>
+              <dd>Salé / Rabat, Maroc</dd>
+              
+              <dt style="color:#cbd5f5; font-weight:500;">LinkedIn</dt>
+              <dd><a href="https://www.linkedin.com/in/hafsa-ouanad-383860301" target="_blank" style="text-decoration:underline;">Hafsa Ouanad</a></dd>
+
+              <dt style="color:#cbd5f5; font-weight:500;">GitHub</dt>
+              <dd><a href="https://github.com/Hafsawnd" target="_blank" style="text-decoration:underline;">@Hafsawnd</a></dd>
+            </dl>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <div class="card" style="display:flex; flex-direction:column; justify-content:center; align-items:start; gap:1rem;">
+            <p style="font-size:0.9rem; color:var(--text-muted);">
+              Je suis disponible pour discuter de projets en Big Data, IA (Deep Learning/NLP) ou d'opportunités de stage PFE.
+            </p>
+            
+            <div style="display:flex; flex-wrap:wrap; gap:0.8rem;">
+              <a class="btn btn-primary" href="https://www.linkedin.com/in/hafsa-ouanad-383860301" target="_blank">
+                LinkedIn <span style="font-size:1.1rem">💼</span>
+              </a>
+
+              <a class="btn btn-ghost" href="https://github.com/Hafsawnd" target="_blank">
+                GitHub <span style="font-size:1.1rem">🐙</span>
+              </a>
+              
+              <a class="btn btn-ghost" href="mailto:ouanadhafsa@gmail.com">
+                Email <span style="font-size:1.1rem">✉️</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer style="padding:2rem 0; text-align:center; border-top:1px solid rgba(255,255,255,0.05); font-size:0.8rem; color:var(--text-muted);">
+    Portfolio développé par Hafsa Ouanad · 2025
+  </footer>
+
+  <script>
+    // Animation Reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting) {
+          entry.target.classList.add('active');
+          // Animer les barres de compétences si visible
+          if(entry.target.querySelectorAll('.skill-progress').length > 0) {
+            entry.target.querySelectorAll('.skill-progress').forEach(el => el.style.width = el.style.width);
+          }
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Typewriter
+    const typeText = document.querySelector('.hero-typewriter');
+    if(typeText) {
+      const text = typeText.getAttribute('data-text');
+      let i = 0;
+      function type() {
+        if (i < text.length) {
+          typeText.innerHTML += text.charAt(i);
+          i++;
+          setTimeout(type, 100);
+        }
+      }
+      setTimeout(type, 500);
+    }
+
+    // Mobile Nav
+    document.querySelector('.nav-toggle').addEventListener('click', () => {
+      document.querySelector('.nav-links').classList.toggle('open');
+    });
+
+    // Smooth Scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+        document.querySelector('.nav-links').classList.remove('open');
+      });
+    });
+  </script>
+</body>
+</html>
