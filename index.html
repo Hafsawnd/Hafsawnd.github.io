@@ -1,534 +1,612 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <meta http-equiv="Pragma" content="no-cache" />
-  <meta http-equiv="Expires" content="0" />
-  <title>Hafsa Ouanad | Big Data & IA</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
+  <meta charset="UTF-8">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio de Hafsa Ouanad, Ingenieure d'Etat en Big Data, IA et automatisation des processus.">
+  <title>Hafsa Ouanad | Data & IA</title>
   <style>
     :root {
-      --bg-main: #050816;
-      --bg-alt: #0b1020;
-      --card-bg: rgba(10, 18, 40, 0.95);
-      --primary: #1e88e5;       /* Bleu technologique */
-      --primary-soft: #64b5f6;  /* Bleu clair */
-      --text-main: #e3f2fd;
-      --text-muted: #90a4ae;
-      --border-subtle: rgba(100, 181, 246, 0.3);
-      --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.65);
-      --radius-lg: 18px;
-      --radius-pill: 999px;
-      --transition-fast: 0.25s ease;
+      --ink: #10213a;
+      --navy: #07182e;
+      --blue: #176b87;
+      --cyan: #66b6c5;
+      --coral: #ef8e78;
+      --sand: #f1ede4;
+      --paper: #fbfaf7;
+      --line: #d9dfdf;
+      --muted: #68798a;
+      --white: #ffffff;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: "Poppins", system-ui, sans-serif;
-      background:
-        radial-gradient(circle at 0% 0%, rgba(100, 181, 246, 0.15) 0, transparent 55%),
-        radial-gradient(circle at 100% 100%, rgba(30, 136, 229, 0.2) 0, transparent 55%),
-        linear-gradient(135deg, #020617 0%, #020617 40%, #020924 100%);
-      color: var(--text-main);
-      min-height: 100vh;
-      line-height: 1.6;
-      scroll-behavior: smooth;
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.55;
     }
-
     a { color: inherit; text-decoration: none; }
-    
-    /* Layout */
-    .container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
-    .section { padding: 4.5rem 0; }
-    .section + .section { border-top: 1px solid rgba(255, 255, 255, 0.02); }
+    button, a { -webkit-tap-highlight-color: transparent; }
 
-    .section-title { font-size: 1.7rem; font-weight: 600; margin-bottom: 0.75rem; display: inline-flex; align-items: center; gap: 0.5rem; }
-    .section-title span.badge {
-      font-size: 0.7rem; text-transform: uppercase; padding: 0.2rem 0.7rem; border-radius: 999px;
-      border: 1px solid rgba(100, 181, 246, 0.4); background: rgba(13, 71, 161, 0.2); color: var(--primary-soft);
-    }
-    .section-subtitle { font-size: 0.95rem; color: var(--text-muted); max-width: 520px; margin-bottom: 2.2rem; }
-
-    .grid { display: grid; gap: 1.8rem; }
-    @media (min-width: 768px) { .grid-2 { grid-template-columns: 1fr 1fr; align-items: start; } }
-
-    .card {
-      background: var(--card-bg); border-radius: var(--radius-lg); border: 1px solid var(--border-subtle);
-      box-shadow: var(--shadow-soft); padding: 1.6rem; position: relative; overflow: hidden;
+    .container { width: min(1160px, calc(100% - 48px)); margin: 0 auto; }
+    .eyebrow {
+      color: var(--blue);
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
     }
 
-    /* Elements */
-    .pill {
-      display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.3rem 0.8rem;
-      border-radius: var(--radius-pill); border: 1px solid rgba(148, 163, 184, 0.4);
-      font-size: 0.75rem; color: var(--text-muted);
+    .nav {
+      position: fixed;
+      z-index: 20;
+      top: 18px;
+      left: 50%;
+      width: min(1120px, calc(100% - 32px));
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px 11px 18px;
+      border: 1px solid rgba(16, 33, 58, 0.1);
+      border-radius: 999px;
+      background: rgba(251, 250, 247, 0.92);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 12px 35px rgba(16, 33, 58, 0.08);
     }
-    .pill-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--primary-soft); box-shadow: 0 0 12px rgba(100, 181, 246, 0.8); }
-    .pill-strong { border-color: rgba(100, 181, 246, 0.7); color: var(--primary-soft); background: rgba(13, 71, 161, 0.45); }
+    .brand { font-weight: 800; letter-spacing: -0.02em; }
+    .brand span { color: var(--coral); }
+    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 0.82rem; font-weight: 700; }
+    .nav-links a { transition: color 180ms ease; }
+    .nav-links a:hover { color: var(--blue); }
+    .menu-button { display: none; border: 0; background: none; font-size: 1.25rem; cursor: pointer; }
 
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
-      padding: 0.7rem 1.4rem; border-radius: var(--radius-pill); border: 1px solid transparent;
-      font-size: 0.9rem; font-weight: 500; cursor: pointer; transition: transform 0.2s;
+    .hero {
+      min-height: 720px;
+      display: flex;
+      align-items: center;
+      background:
+        linear-gradient(135deg, rgba(251,250,247,0.98) 0%, rgba(241,237,228,0.92) 58%, rgba(102,182,197,0.16) 100%);
+      overflow: hidden;
     }
-    .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-soft)); color: #0b1020; }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(33, 150, 243, 0.4); }
-    .btn-ghost { border: 1px solid rgba(148, 163, 184, 0.4); background: rgba(15, 23, 42, 0.9); color: var(--text-muted); }
-    .btn-ghost:hover { border-color: var(--primary-soft); color: var(--primary-soft); transform: translateY(-2px); }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 58px;
+      align-items: center;
+      padding-top: 68px;
+    }
+    .hero h1 {
+      margin: 14px 0 18px;
+      font-size: clamp(3.4rem, 8vw, 7.2rem);
+      line-height: 0.88;
+      letter-spacing: -0.075em;
+    }
+    .hero h1 span { display: block; color: var(--blue); }
+    .hero-lead {
+      max-width: 650px;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 1.8vw, 1.28rem);
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 20px;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      transition: transform 180ms ease, background 180ms ease;
+    }
+    .button:hover { transform: translateY(-3px); }
+    .button-primary { background: var(--ink); color: var(--white); }
+    .button-secondary { background: transparent; }
 
-    /* Navbar */
-    .navbar-wrapper { position: sticky; top: 0; z-index: 30; backdrop-filter: blur(12px); background: rgba(2, 6, 23, 0.85); border-bottom: 1px solid rgba(15, 23, 42, 0.9); }
-    .navbar { display: flex; align-items: center; justify-content: space-between; padding: 0.7rem 1.5rem; max-width: 1100px; margin: 0 auto; }
-    .logo { font-weight: 600; text-transform: uppercase; font-size: 0.85rem; }
-    .logo span { color: var(--primary-soft); }
-    .nav-links { display: flex; gap: 1.2rem; list-style: none; font-size: 0.8rem; text-transform: uppercase; }
-    .nav-toggle { display: none; background: none; border: none; cursor: pointer; }
-    .nav-toggle span { display: block; width: 22px; height: 2px; background: white; margin: 4px 0; }
+    .hero-visual {
+      position: relative;
+      min-height: 510px;
+      display: grid;
+      place-items: center;
+    }
+    .portrait-ring {
+      width: min(420px, 34vw);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 28px 24px 0 var(--sand), -28px -20px 0 rgba(239,142,120,0.28);
+      position: relative;
+      overflow: hidden;
+    }
+    .portrait-ring::before {
+      content: "HO";
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: rgba(7,24,46,0.82);
+      font-size: clamp(5rem, 12vw, 9rem);
+      font-weight: 900;
+      letter-spacing: -0.12em;
+    }
+    .floating-card {
+      position: absolute;
+      right: -10px;
+      bottom: 32px;
+      width: 210px;
+      padding: 18px;
+      border: 1px solid rgba(16,33,58,0.12);
+      border-radius: 18px;
+      background: var(--white);
+      box-shadow: 0 18px 45px rgba(16,33,58,0.12);
+    }
+    .floating-card strong { display: block; font-size: 1.45rem; }
+    .floating-card span { color: var(--muted); font-size: 0.78rem; }
 
-    /* Hero */
-    .hero { min-height: 85vh; display: flex; align-items: center; position: relative; }
-    .hero-heading { font-size: clamp(2.3rem, 4vw, 3rem); line-height: 1.1; margin-bottom: 0.8rem; }
-    .hero-heading span.accent { background: linear-gradient(135deg, var(--primary-soft), #bbdefb); -webkit-background-clip: text; color: transparent; }
-    .hero-tagline { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.2em; color: var(--primary-soft); margin-bottom: 1rem; display: flex; align-items: center; }
-    .hero-typewriter { color: var(--primary-soft); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1.5rem; min-height: 1.4em; }
+    .metrics {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: var(--white);
+    }
+    .metric-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .metric {
+      min-height: 150px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 24px;
+      border-right: 1px solid var(--line);
+    }
+    .metric:last-child { border-right: 0; }
+    .metric strong { font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1; letter-spacing: -0.06em; }
+    .metric span { margin-top: 8px; color: var(--muted); font-size: 0.82rem; }
 
-    /* Skills */
-    .skills-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
-    .skill-bar { height: 6px; background: rgba(255,255,255,0.1); border-radius: 10px; overflow: hidden; margin-top: 5px; }
-    .skill-progress { height: 100%; background: var(--primary-soft); width: 0; transition: width 1s; }
-    
-    /* Timeline */
-    .timeline { display: grid; gap: 1.5rem; }
-    .timeline-item { position: relative; padding-left: 1.2rem; border-left: 2px solid rgba(100, 181, 246, 0.3); }
-    .timeline-item::before { content: ""; position: absolute; left: -5px; top: 5px; width: 8px; height: 8px; border-radius: 50%; background: var(--primary-soft); }
-    .timeline-item-title { font-weight: 600; font-size: 0.95rem; }
-    .timeline-item-meta { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.4rem; }
-    .timeline-item-body ul { margin-left: 1rem; font-size: 0.85rem; color: #cbd5f5; }
+    .section { padding: 110px 0; }
+    .section-header {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 30px;
+      margin-bottom: 42px;
+    }
+    .section-header h2 {
+      max-width: 720px;
+      margin: 8px 0 0;
+      font-size: clamp(2.2rem, 5vw, 4.6rem);
+      line-height: 0.98;
+      letter-spacing: -0.06em;
+    }
+    .section-header p { max-width: 350px; color: var(--muted); }
 
-    /* Tags */
-    .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
-    .tag { font-size: 0.7rem; padding: 0.2rem 0.5rem; border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; color: var(--text-muted); }
-    .tag-strong { border-color: var(--primary-soft); color: var(--primary-soft); background: rgba(30, 136, 229, 0.1); }
+    .project-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 18px; }
+    .project-card {
+      min-height: 330px;
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--white);
+      transition: transform 220ms ease, box-shadow 220ms ease;
+      overflow: hidden;
+    }
+    .project-card:hover { transform: translateY(-7px); box-shadow: 0 24px 55px rgba(16,33,58,0.11); }
+    .project-card.featured { grid-column: span 7; background: var(--navy); color: var(--white); }
+    .project-card.standard { grid-column: span 5; }
+    .project-card.third { grid-column: span 5; }
+    .project-card.academic { grid-column: span 7; background: #edf4f4; }
+    .github-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .github-card {
+      position: relative;
+      min-height: 235px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--white);
+      transition: transform 220ms ease, border-color 220ms ease;
+    }
+    .github-card:hover { transform: translateY(-5px); border-color: var(--cyan); }
+    .github-card h3 { margin: 0 0 10px; font-size: 1.25rem; line-height: 1.15; }
+    .github-card p { margin: 0; color: var(--muted); font-size: 0.82rem; }
+    .github-card-footer { display: flex; align-items: end; justify-content: space-between; gap: 14px; margin-top: 18px; }
+    .github-link { font-size: 0.78rem; font-weight: 800; color: var(--blue); }
+    .project-top { display: flex; justify-content: space-between; align-items: start; }
+    .project-number { color: var(--coral); font-size: 0.78rem; font-weight: 800; }
+    .project-icon {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border: 1px solid currentColor;
+      border-radius: 50%;
+      opacity: 0.8;
+    }
+    .project-card h3 { max-width: 520px; margin: 58px 0 12px; font-size: clamp(1.5rem, 3vw, 2.5rem); line-height: 1.05; letter-spacing: -0.04em; }
+    .project-card p { max-width: 560px; color: var(--muted); font-size: 0.92rem; }
+    .featured p { color: #bdcbd8; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+    .tag { padding: 7px 10px; border: 1px solid var(--line); border-radius: 999px; font-size: 0.68rem; font-weight: 800; }
+    .featured .tag { border-color: rgba(255,255,255,0.18); }
 
-    /* Animations */
-    .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease; }
-    .reveal.active { opacity: 1; transform: translateY(0); }
+    .experience { background: var(--navy); color: var(--white); }
+    .experience .eyebrow { color: var(--cyan); }
+    .experience-layout { display: grid; grid-template-columns: 0.7fr 1.3fr; gap: 70px; }
+    .experience-list { border-top: 1px solid rgba(255,255,255,0.15); }
+    .experience-item {
+      display: grid;
+      grid-template-columns: 170px 1fr;
+      gap: 28px;
+      padding: 28px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.15);
+    }
+    .experience-item time { color: var(--cyan); font-size: 0.78rem; font-weight: 800; text-transform: uppercase; }
+    .experience-item h3 { margin: 0 0 8px; font-size: 1.18rem; }
+    .experience-item p { margin: 0; color: #bdcbd8; font-size: 0.88rem; }
 
-    @media (max-width: 768px) {
-      .nav-links { position: fixed; inset: 60px 1rem auto; flex-direction: column; background: #020617; padding: 1.5rem; border: 1px solid #1e3a8a; border-radius: 1rem; display: none; }
+    .skill-layout { display: grid; grid-template-columns: 0.75fr 1.25fr; gap: 70px; }
+    .skill-list { display: grid; gap: 12px; }
+    .skill {
+      display: grid;
+      grid-template-columns: 150px 1fr 44px;
+      align-items: center;
+      gap: 16px;
+    }
+    .skill-name { font-size: 0.82rem; font-weight: 800; }
+    .skill-track { height: 7px; border-radius: 999px; background: #e4e8e7; overflow: hidden; }
+    .skill-track span { display: block; height: 100%; border-radius: inherit; background: var(--blue); }
+    .skill-value { color: var(--muted); font-size: 0.74rem; text-align: right; }
+
+    .education-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .education-card { padding: 24px; border: 1px solid var(--line); border-radius: 20px; background: var(--white); }
+    .education-card h3 { margin: 12px 0 8px; font-size: 1.05rem; }
+    .education-card p { color: var(--muted); font-size: 0.84rem; }
+
+    .contact {
+      background: var(--coral);
+      color: var(--navy);
+    }
+    .contact-grid { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 30px; }
+    .contact h2 { max-width: 800px; margin: 10px 0 30px; font-size: clamp(2.8rem, 7vw, 6.5rem); line-height: 0.92; letter-spacing: -0.07em; }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .contact .button { border-color: var(--navy); }
+
+    footer { padding: 24px 0; background: var(--navy); color: #bdcbd8; font-size: 0.78rem; }
+    footer .container { display: flex; justify-content: space-between; gap: 20px; }
+
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 700ms ease, transform 700ms ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @media (max-width: 900px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 58px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 18px;
+        border-radius: 18px;
+        background: var(--paper);
+        box-shadow: 0 18px 40px rgba(16,33,58,0.12);
+      }
       .nav-links.open { display: flex; }
-      .nav-toggle { display: block; }
+      .menu-button { display: block; }
+      .hero-grid, .experience-layout, .skill-layout, .contact-grid { grid-template-columns: 1fr; }
+      .hero { min-height: auto; padding: 120px 0 70px; }
+      .hero-visual { min-height: 420px; }
+      .portrait-ring { width: 360px; max-width: 80vw; }
+      .metric-grid { grid-template-columns: repeat(2, 1fr); }
+      .metric:nth-child(2) { border-right: 0; }
+      .project-card.featured, .project-card.standard, .project-card.third, .project-card.academic { grid-column: span 12; }
+      .github-grid { grid-template-columns: 1fr; }
+      .education-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .container { width: min(100% - 32px, 1160px); }
+      .section { padding: 78px 0; }
+      .section-header { align-items: start; flex-direction: column; }
+      .metric-grid { grid-template-columns: 1fr 1fr; }
+      .metric { min-height: 120px; padding: 16px; }
+      .hero h1 { font-size: 3.7rem; }
+      .hero-visual { min-height: 330px; }
+      .portrait-ring { width: 280px; }
+      .floating-card { right: 0; bottom: 8px; width: 180px; }
+      .experience-item { grid-template-columns: 1fr; gap: 8px; }
+      .skill { grid-template-columns: 1fr 44px; }
+      .skill-track { grid-column: 1 / -1; grid-row: 2; }
+      .contact-grid { grid-template-columns: 1fr; }
+      footer .container { flex-direction: column; }
     }
   </style>
 </head>
 <body>
+  <nav class="nav" aria-label="Navigation principale">
+    <a class="brand" href="#top">Hafsa <span>Ouanad</span></a>
+    <button class="menu-button" type="button" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+    <div class="nav-links">
+      <a href="#about">A propos</a>
+      <a href="#projects">Projets</a>
+      <a href="#github-projects">GitHub</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Competences</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
 
-  <div class="navbar-wrapper">
-    <header class="navbar">
-      <div class="logo"><span>Hafsa</span> Ouanad</div>
-      <button class="nav-toggle"><span></span><span></span><span></span></button>
-      <ul class="nav-links">
-        <li><a href="#about">À propos</a></li>
-        <li><a href="#skills">Compétences</a></li>
-        <li><a href="#projects">Projets</a></li>
-        <li><a href="#experience">Expérience</a></li>
-        <li><a href="#education">Formation</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
+  <main id="top">
+    <header class="hero">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <div class="eyebrow">Data Science · IA · Automation</div>
+          <h1>Hafsa <span>Ouanad</span></h1>
+          <p class="hero-lead">Ingenieure d'Etat en Big Data & IA, j'automatise les processus, transforme les donnees en decisions et cree des outils fiables pour les equipes operationnelles.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#projects">Voir mes projets</a>
+            <a class="button button-secondary" href="cv.pdf?v=20261227" download>Telecharger le CV</a>
+          </div>
+        </div>
+        <div class="hero-visual reveal" aria-label="Profil professionnel">
+          <div class="portrait-ring"></div>
+          <div class="floating-card">
+            <strong>Lear Corp.</strong>
+            <span>Data Science & Automation</span>
+          </div>
+        </div>
+      </div>
     </header>
-  </div>
 
-  <section class="hero">
-    <div class="container">
-      <div class="grid grid-2" style="align-items:center;">
-        <div class="reveal">
-          <div class="hero-tagline"><span class="pill-dot" style="margin-right:10px;"></span> Big Data · IA · Data Science</div>
-          <h1 class="hero-heading">Hafsa <span class="accent">Ouanad</span></h1>
-          <p class="section-subtitle">Ingénieure d'État en Big Data & IA, spécialisée en Data Science, Machine Learning, automatisation VBA et valorisation des données.</p>
-          <div class="hero-typewriter" data-text="Disponible pour collaborations et opportunités Data / IA"></div>
-          
-          <div class="tags" style="gap:1rem;">
-            <a href="#contact" class="btn btn-primary">Me contacter 📩</a>
-            <a href="cv.pdf?v=20261227" download class="btn btn-ghost">Télécharger CV 📄</a>
-          </div>
+    <aside class="metrics" aria-label="Indicateurs professionnels">
+      <div class="container metric-grid">
+        <div class="metric"><strong>1</strong><span>stage actuel en industrie</span></div>
+        <div class="metric"><strong>1379</strong><span>EPN suivis dans les traitements</span></div>
+        <div class="metric"><strong>4500</strong><span>documents financiers traites</span></div>
+        <div class="metric"><strong>96.2%</strong><span>precision du traitement documentaire</span></div>
+      </div>
+    </aside>
 
-          <div style="margin-top:2rem;">
-            <span class="pill pill-strong"><span class="pill-dot"></span> Ingénieure Big Data & IA</span>
-            <span class="pill">Rabat / Salé, Maroc</span>
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="eyebrow">A propos</div>
+            <h2>Des donnees aux outils d'aide a la decision.</h2>
           </div>
-        </div>
-
-        <div class="reveal">
-          <div class="card" style="background: radial-gradient(circle at top right, rgba(30, 136, 229, 0.15), rgba(5, 8, 22, 0.95));">
-            <h3 style="font-size:1.2rem; margin-bottom:0.5rem;">Profil Rapide</h3>
-            <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:1rem;">Ingénieure d'État (ENSA Tétouan) · Lear Corporation</p>
-            <div style="display:grid; gap:0.5rem; font-size:0.85rem; color:#cbd5f5;">
-              <div>⚡ Machine Learning & IA générative</div>
-              <div>📊 BI & dashboards Excel / Power BI / Dash</div>
-              <div>💾 Data Engineering (ETL, SQL, PostgreSQL, Kafka)</div>
-              <div>🔧 Automatisation Python & Excel VBA</div>
-            </div>
-          </div>
+          <p>Diplomee de l'ENSA Tetouan, je travaille a la croisee de la Data Engineering, du Machine Learning et de l'automatisation Excel / Python.</p>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="about" class="section">
-    <div class="container">
-      <div class="reveal">
-        <h2 class="section-title">À propos <span class="badge">Profil</span></h2>
-        <div class="grid grid-2">
-          <div class="card">
-            <p style="color:#cbd5f5; font-size:0.9rem; margin-bottom:1rem;">
-              Diplômée du cycle d'ingénieur <strong>Big Data & IA à l'ENSA Tétouan</strong>, j'allie Data Science, Machine Learning, Data Engineering et automatisation pour résoudre des problèmes opérationnels.
-            </p>
-            <p style="color:#cbd5f5; font-size:0.9rem;">
-              Actuellement en stage au sein du département Logistique & Planning chez Lear Corporation, je développe des outils Excel VBA et Python pour automatiser le reporting, consolider les données de stock et construire des indicateurs de pilotage.
-            </p>
-            <div class="tags" style="margin-top:1rem;">
-              <span class="tag tag-strong">Data Scientist</span>
-              <span class="tag">Data Engineer</span>
-              <span class="tag">Automation Engineer</span>
-            </div>
+    <section class="section" id="projects" style="padding-top: 20px;">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="eyebrow">Selections</div>
+            <h2>Projets et realisations.</h2>
           </div>
-          <div class="card">
-            <h3 style="font-size:1rem; margin-bottom:0.5rem;">Langues</h3>
+        </div>
+
+        <div class="project-grid">
+          <article class="project-card featured reveal">
+            <div class="project-top">
+              <span class="project-number">01 / 04</span>
+              <span class="project-icon">PY</span>
+            </div>
+            <h3>Dashboard de projection de production, ventes et stock</h3>
+            <p>Consolidation Excel, CSV et PRN, rattachement EPN/projet, projections mensuelles Value $ et SDLH, exports filtrables et version executable.</p>
             <div class="tags">
-              <span class="tag">Arabe (Maternel)</span>
-              <span class="tag">Français (Courant)</span>
-              <span class="tag">Anglais (Intermédiaire)</span>
+              <span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Excel</span><span class="tag">Power BI</span>
             </div>
-            <h3 style="font-size:1rem; margin-top:1.5rem; margin-bottom:0.5rem;">Certifications</h3>
-            <p style="font-size:0.85rem; color:var(--text-muted);">Tableau, Power BI, SQL, Python (Coursera & Udemy)</p>
-          </div>
+          </article>
+
+          <article class="project-card standard reveal">
+            <div class="project-top">
+              <span class="project-number">02 / 04</span>
+              <span class="project-icon">VBA</span>
+            </div>
+            <h3>Automatisation VBA de reporting industriel</h3>
+            <p>Preparation des fichiers stock, Transit et DTR, consolidation FGLOC4, controles sources, dashboards et brouillons Outlook.</p>
+            <div class="tags">
+              <span class="tag">Excel VBA</span><span class="tag">Outlook</span><span class="tag">Data Quality</span>
+            </div>
+          </article>
+
+          <article class="project-card third reveal">
+            <div class="project-top">
+              <span class="project-number">03 / 04</span>
+              <span class="project-icon">HR</span>
+            </div>
+            <h3>HR Headcount Dashboard Generator</h3>
+            <p>Transformation automatique d'un fichier employes en dashboard RH mensuel et presentation PowerPoint.</p>
+            <div class="tags">
+              <span class="tag">Excel VBA</span><span class="tag">PowerPoint</span><span class="tag">RH</span>
+            </div>
+          </article>
+
+          <article class="project-card academic reveal">
+            <div class="project-top">
+              <span class="project-number">04 / 04</span>
+              <span class="project-icon">AI</span>
+            </div>
+            <h3>PFE : IA multimodale et assistant financier</h3>
+            <p>Extraction documentaire avec Qwen2.5-VL, RAG, Text-to-SQL securise, API FastAPI, PostgreSQL et Docker.</p>
+            <div class="tags">
+              <span class="tag">Qwen-VL</span><span class="tag">RAG</span><span class="tag">FastAPI</span><span class="tag">Docker</span>
+            </div>
+          </article>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="skills" class="section">
-    <div class="container">
-      <div class="reveal">
-        <h2 class="section-title">Compétences <span class="badge">Tech Stack</span></h2>
-        <div class="grid grid-2">
-          <div class="card">
-            <h3 style="font-size:1rem; margin-bottom:1rem; color:var(--primary-soft);">IA & Machine Learning</h3>
-            <div class="skills-grid">
-              <div>
-                <div style="font-size:0.85rem;">Deep Learning (TensorFlow/Keras)</div>
-                <div class="skill-bar"><div class="skill-progress" style="width:85%"></div></div>
-              </div>
-              <div>
-                <div style="font-size:0.85rem;">NLP & LLMs</div>
-                <div class="skill-bar"><div class="skill-progress" style="width:80%"></div></div>
-              </div>
-              <div>
-                <div style="font-size:0.85rem;">Computer Vision & NLP</div>
-                <div class="skill-bar"><div class="skill-progress" style="width:75%"></div></div>
-              </div>
-            </div>
+    <section class="section" id="github-projects" style="padding-top: 20px; background: #f2f5f4;">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="eyebrow">Depots GitHub</div>
+            <h2>Projets academiques et personnels.</h2>
           </div>
-          <div class="card">
-            <h3 style="font-size:1rem; margin-bottom:1rem; color:var(--primary-soft);">Big Data & Outils</h3>
-            <div class="skills-grid">
-              <div>
-                <div style="font-size:0.85rem;">Hadoop / Spark / Kafka</div>
-                <div class="skill-bar"><div class="skill-progress" style="width:80%"></div></div>
-              </div>
-              <div>
-                <div style="font-size:0.85rem;">SQL / NoSQL / Snowflake</div>
-                <div class="skill-bar"><div class="skill-progress" style="width:90%"></div></div>
-              </div>
-              <div>
-                <div style="font-size:0.85rem;">Excel VBA / Power BI / Dash</div>
-                <div class="skill-bar"><div class="skill-progress" style="width:85%"></div></div>
-              </div>
-            </div>
-          </div>
+          <p>Une selection de travaux en IA, Big Data, Business Intelligence, vision par ordinateur et prediction.</p>
+        </div>
+
+        <div class="github-grid reveal">
+          <article class="github-card">
+            <div><h3>TAI - IA multimodale financiere</h3><p>Frontend, backend, assistant Text-to-SQL, API et modules de traitement documentaire du PFE.</p></div>
+            <div class="github-card-footer"><div class="tags"><span class="tag">Python</span><span class="tag">Vue</span><span class="tag">Laravel</span></div><a class="github-link" href="https://github.com/Hafsawnd/TAI_ALL_MODULES" target="_blank" rel="noopener">Voir sur GitHub →</a></div>
+          </article>
+
+          <article class="github-card">
+            <div><h3>Darija AI</h3><p>Reconnaissance en temps reel du darija marocain et traduction vers l'anglais.</p></div>
+            <div class="github-card-footer"><div class="tags"><span class="tag">Speech-to-Text</span><span class="tag">LLM</span></div><a class="github-link" href="https://github.com/Hafsawnd/Plateforme-web-IA-Reconnaissance-vocale-en-darija-avec-traduction-instantan-e-en-anglais" target="_blank" rel="noopener">Voir sur GitHub →</a></div>
+          </article>
+
+          <article class="github-card">
+            <div><h3>CryptoVibe</h3><p>Analyse crypto en temps reel avec sentiment, BERT, RoBERTa et VADER.</p></div>
+            <div class="github-card-footer"><div class="tags"><span class="tag">NLP</span><span class="tag">BERT</span><span class="tag">Finance</span></div><a class="github-link" href="https://github.com/Hafsawnd/Crypto_Analysis" target="_blank" rel="noopener">Voir sur GitHub →</a></div>
+          </article>
+
+          <article class="github-card">
+            <div><h3>Prediction du Nifty 50</h3><p>CNN, LSTM et histogrammes 2D pour la prediction des marches financiers.</p></div>
+            <div class="github-card-footer"><div class="tags"><span class="tag">CNN</span><span class="tag">LSTM</span><span class="tag">Time Series</span></div><a class="github-link" href="https://github.com/Hafsawnd/stock-marcket-prediction-CNN-from-scratch-LSTM-NIFTY50" target="_blank" rel="noopener">Voir sur GitHub →</a></div>
+          </article>
+
+          <article class="github-card">
+            <div><h3>Prediction de l esperance de vie</h3><p>Analyse socioeconomique et sanitaire de 2939 observations issues de 22 variables.</p></div>
+            <div class="github-card-footer"><div class="tags"><span class="tag">Python</span><span class="tag">ML</span><span class="tag">Statistics</span></div><a class="github-link" href="https://github.com/Hafsawnd/Pr-diction-de-l-esp-rance-de-vie-avec-le-machine-learning" target="_blank" rel="noopener">Voir sur GitHub →</a></div>
+          </article>
+
+          <article class="github-card">
+            <div><h3>Detection des emotions faciales</h3><p>Reconnaissance faciale des emotions en temps reel avec vision par ordinateur.</p></div>
+            <div class="github-card-footer"><div class="tags"><span class="tag">Computer Vision</span><span class="tag">Python</span></div><a class="github-link" href="https://github.com/Hafsawnd/D-tection-des-motions-faciales" target="_blank" rel="noopener">Voir sur GitHub →</a></div>
+          </article>
+
+          <article class="github-card">
+            <div><h3>Top 10 des films IMDb</h3><p>Web scraping, analyse de sentiment et prediction des meilleurs films a partir des avis.</p></div>
+            <div class="github-card-footer"><div class="tags"><span class="tag">Scraping</span><span class="tag">Sentiment</span></div><a class="github-link" href="https://github.com/Hafsawnd/Web-scraping-et-analyse-de-sentiment-des-avis-IMDb-pour-pr-dire-le-Top-10-des-films" target="_blank" rel="noopener">Voir sur GitHub →</a></div>
+          </article>
+
+          <article class="github-card">
+            <div><h3>AgriscAN 4.0</h3><p>Veille technologique combinant IA, IoT et drones pour l'agriculture intelligente.</p></div>
+            <div class="github-card-footer"><div class="tags"><span class="tag">IoT</span><span class="tag">IA</span><span class="tag">Drones</span></div><a class="github-link" href="https://github.com/Hafsawnd/Agriculture_4.0_tech_veille" target="_blank" rel="noopener">Voir sur GitHub →</a></div>
+          </article>
+
+          <article class="github-card">
+            <div><h3>Business Intelligence Supermarche</h3><p>Analyse et gestion des ventes avec visualisations, indicateurs et tableaux de bord.</p></div>
+            <div class="github-card-footer"><div class="tags"><span class="tag">BI</span><span class="tag">SQL</span><span class="tag">Dashboards</span></div><a class="github-link" href="https://github.com/Hafsawnd/Analyse-et-gestion-des-ventes-en-supermarch-avec-la-Business-Intelligence" target="_blank" rel="noopener">Voir sur GitHub →</a></div>
+          </article>
+
+          <article class="github-card">
+            <div><h3>Recommandation de films</h3><p>Systeme de recommandation construit avec les technologies Big Data.</p></div>
+            <div class="github-card-footer"><div class="tags"><span class="tag">Big Data</span><span class="tag">Recommandation</span></div><a class="github-link" href="https://github.com/Hafsawnd/Syst-me-de-Recommandation-de-Films-avec-Technologies-Big-Data" target="_blank" rel="noopener">Voir sur GitHub →</a></div>
+          </article>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="projects" class="section">
-    <div class="container">
-      <div class="reveal">
-        <h2 class="section-title">Projets <span class="badge">Portfolio</span></h2>
-        <div class="grid grid-2">
-          <div class="card">
-            <div class="timeline">
-              <div class="timeline-item">
-                <div class="timeline-item-title">Dashboard de Projection Python</div>
-                <div class="timeline-item-meta">Lear Corporation · Python · Excel · Automation</div>
-                <div class="timeline-item-body">
-                  <ul>
-                    <li>Consolidation de fichiers Excel, CSV, PRN et rattachement des EPN aux projets.</li>
-                    <li>Projection mensuelle production, ventes et stock en Value $ / SDLH avec exports filtrables.</li>
-                    <li>Actualisation automatique des sources les plus récentes et préparation d'une version exécutable.</li>
-                  </ul>
-                </div>
-              </div>
-              <div class="timeline-item">
-                <div class="timeline-item-title">Automatisation VBA - Stock & Reporting</div>
-                <div class="timeline-item-meta">Lear Corporation · Excel · VBA · Outlook</div>
-                <div class="timeline-item-body">
-                  <ul>
-                    <li>Préparation automatisée des fichiers stock, Transit, DTR et consolidation FGLOC4.</li>
-                    <li>Contrôle des sources, dashboard de lancement, rapports UK et brouillons Outlook.</li>
-                  </ul>
-                </div>
-              </div>
-              <div class="timeline-item">
-                <div class="timeline-item-title">AGRISCAN 4.0 - Agriculture Intelligente</div>
-                <div class="timeline-item-meta">IoT · Drones · IA · Dashboard</div>
-                <div class="timeline-item-body">
-                  <ul>
-                    <li>Pipeline de veille technologique pour l'Agriculture 4.0.</li>
-                    <li>Analyse temps réel de données multisources (IoT/Drones).</li>
-                  </ul>
-                </div>
-              </div>
-              <div class="timeline-item">
-                <div class="timeline-item-title">DarijaFlow - NLP Marocain</div>
-                <div class="timeline-item-meta">Transformers · Speech-to-Text</div>
-                <div class="timeline-item-body">
-                  <ul>
-                    <li>Classification et traduction du dialecte marocain.</li>
-                    <li>Utilisation d'architectures avancées (BERT/RNN).</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="card">
-            <div class="timeline">
-              <div class="timeline-item">
-                <div class="timeline-item-title">HR Headcount Dashboard Generator</div>
-                <div class="timeline-item-meta">Lear Corporation · Excel VBA · PowerPoint · RH</div>
-                <div class="timeline-item-body">
-                  <ul>
-                    <li>Transformation automatique du fichier employés en dashboard RH mensuel.</li>
-                    <li>Génération d'une présentation PowerPoint et suivi clair des effectifs pour l'aide à la décision.</li>
-                  </ul>
-                </div>
-              </div>
-              <div class="timeline-item">
-                <div class="timeline-item-title">Prédiction Boursière</div>
-                <div class="timeline-item-meta">CNN · LSTM · Finance</div>
-                <div class="timeline-item-body">
-                  <ul>
-                    <li>Prédiction de l'indice Nifty 50 avec modèles hybrides.</li>
-                    <li>Transformation de séries temporelles en images 2D.</li>
-                  </ul>
-                </div>
-              </div>
-              <div class="timeline-item">
-                <div class="timeline-item-title">Détection d'Émotions</div>
-                <div class="timeline-item-meta">Computer Vision · Temps Réel</div>
-                <div class="timeline-item-body">
-                  <ul>
-                    <li>Système de reconnaissance faciale des émotions avec OpenCV.</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="experience" class="section">
-    <div class="container">
-      <div class="reveal">
-        <h2 class="section-title">Expériences <span class="badge">Stages</span></h2>
-        <div class="card reveal">
-          <div class="timeline">
-            <div class="timeline-item">
-              <div class="timeline-item-title">Stagiaire Data Science & Automation - Lear Corporation</div>
-              <div class="timeline-item-meta">Département Logistique & Planning · Depuis octobre 2026</div>
-              <div class="timeline-item-body">
-                <ul>
-                  <li>Automatisation VBA des importations, contrôles, consolidations stock, Transit et DTR.</li>
-                  <li>Développement d'un dashboard de projection Python pour la production, les ventes et les stocks.</li>
-                  <li>Génération automatisée de rapports, suivi RH et création de brouillons Outlook.</li>
-                </ul>
-              </div>
-            </div>
-            <div class="timeline-item">
-              <div class="timeline-item-title">Ingénieure d'État en IA & Data Engineering - Tanger Alliance</div>
-              <div class="timeline-item-meta">Fév. 2026 - Juin 2026</div>
-              <div class="timeline-item-body">
-                <ul>
-                  <li>Pipeline multimodal Qwen2.5-VL pour structurer 4 500 documents financiers.</li>
-                  <li>Assistant RAG, Text-to-SQL sécurisé, API FastAPI et conteneurisation Docker.</li>
-                </ul>
-              </div>
-            </div>
-            <div class="timeline-item">
-              <div class="timeline-item-title">Stage PFA - ONCF (Office National des Chemins de Fer)</div>
-              <div class="timeline-item-meta">Rabat Agdal · Juil 2025 - Sept 2025</div>
-              <div class="timeline-item-body">
-                <ul>
-                  <li>Conception d'un dashboard interactif (Python Dash) intégrant BI et Analytics.</li>
-                  <li>Développement de modules NLP pour l'analyse de satisfaction client.</li>
-                </ul>
-              </div>
-            </div>
-            <div class="timeline-item">
-              <div class="timeline-item-title">Stage d'Observation - OCP Group</div>
-              <div class="timeline-item-meta">Safi · Août 2024 - Sept 2024</div>
-              <div class="timeline-item-body">
-                <ul>
-                  <li>Création d'un dashboard temps réel pour le suivi des processus industriels.</li>
-                  <li>Analyse des capteurs de performance.</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="education" class="section">
-    <div class="container">
-      <div class="reveal">
-        <h2 class="section-title">Formation <span class="badge">Parcours</span></h2>
-        <div class="card reveal">
-          <div class="timeline">
-            <div class="timeline-item">
-              <div class="timeline-item-title">Cycle d'Ingénieur Big Data & IA</div>
-              <div class="timeline-item-meta">ENSA Tétouan · 2021 - 2026</div>
-            </div>
-            <div class="timeline-item">
-              <div class="timeline-item-title">Cycle Préparatoire Intégré</div>
-              <div class="timeline-item-meta">ENSA Tétouan · 2021 - 2023</div>
-            </div>
-            <div class="timeline-item">
-              <div class="timeline-item-title">Baccalauréat Sciences Physiques</div>
-              <div class="timeline-item-meta">Lycée Ahmed Chawki, Salé · 2021</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact" class="section">
-    <div class="container">
-      <div class="reveal">
-        <h2 class="section-title">
-          Contact
-          <span class="badge">Me joindre</span>
-        </h2>
-        <p class="section-subtitle">
-          À la recherche d'un stage de fin d'études ou d'une collaboration ? Retrouvez-moi sur les réseaux ou par email.
-        </p>
-      </div>
-
-      <div class="grid grid-2">
+    <section class="section experience" id="experience">
+      <div class="container experience-layout">
         <div class="reveal">
-          <div class="card">
-            <div class="skill-group-title">Coordonnées</div>
-            <dl style="font-size:0.9rem; color:var(--text-muted); display:grid; grid-template-columns:auto 1fr; gap:0.5rem 1rem;">
-              <dt style="color:#cbd5f5; font-weight:500;">Email</dt>
-              <dd><a href="mailto:ouanadhafsa@gmail.com">ouanadhafsa@gmail.com</a></dd>
-
-              <dt style="color:#cbd5f5; font-weight:500;">Tél</dt>
-              <dd><a href="tel:+212701197785">+212 701 197 785</a></dd>
-
-              <dt style="color:#cbd5f5; font-weight:500;">Lieu</dt>
-              <dd>Salé / Rabat, Maroc</dd>
-              
-              <dt style="color:#cbd5f5; font-weight:500;">LinkedIn</dt>
-              <dd><a href="https://www.linkedin.com/in/hafsa-ouanad-383860301" target="_blank" style="text-decoration:underline;">Hafsa Ouanad</a></dd>
-
-              <dt style="color:#cbd5f5; font-weight:500;">GitHub</dt>
-              <dd><a href="https://github.com/Hafsawnd" target="_blank" style="text-decoration:underline;">@Hafsawnd</a></dd>
-            </dl>
-          </div>
+          <div class="eyebrow">Experience</div>
+          <h2 style="font-size:clamp(2.5rem,5vw,5rem);line-height:0.95;letter-spacing:-0.06em;">Un parcours construit autour des donnees utiles.</h2>
         </div>
-
-        <div class="reveal">
-          <div class="card" style="display:flex; flex-direction:column; justify-content:center; align-items:start; gap:1rem;">
-            <p style="font-size:0.9rem; color:var(--text-muted);">
-              Je suis disponible pour discuter de projets en Big Data, IA (Deep Learning/NLP) ou d'opportunités de stage PFE.
-            </p>
-            
-            <div style="display:flex; flex-wrap:wrap; gap:0.8rem;">
-              <a class="btn btn-primary" href="https://www.linkedin.com/in/hafsa-ouanad-383860301" target="_blank">
-                LinkedIn <span style="font-size:1.1rem">💼</span>
-              </a>
-
-              <a class="btn btn-ghost" href="https://github.com/Hafsawnd" target="_blank">
-                GitHub <span style="font-size:1.1rem">🐙</span>
-              </a>
-              
-              <a class="btn btn-ghost" href="mailto:ouanadhafsa@gmail.com">
-                Email <span style="font-size:1.1rem">✉️</span>
-              </a>
-            </div>
-          </div>
+        <div class="experience-list reveal">
+          <article class="experience-item">
+            <time>Depuis oct. 2026</time>
+            <div><h3>Stagiaire Data Science & Automation · Lear Corporation</h3><p>Automatisation VBA, consolidation stock, Transit, DTR et FGLOC4, dashboard de projection Python, reporting RH et Outlook.</p></div>
+          </article>
+          <article class="experience-item">
+            <time>Fev. - juin 2026</time>
+            <div><h3>Ingenieure d'Etat en IA & Data Engineering · Tanger Alliance</h3><p>PFE IA multimodale, 4500 documents, RAG, Text-to-SQL, FastAPI, PostgreSQL et Docker.</p></div>
+          </article>
+          <article class="experience-item">
+            <time>Jul. - sept. 2025</time>
+            <div><h3>Stagiaire Data Analyst & Developpeur · ONCF</h3><p>Dashboard temps reel Python Dash/Firebase et modules d'analyse predictive pour des KPI ferroviaires.</p></div>
+          </article>
+          <article class="experience-item">
+            <time>Août - sept. 2024</time>
+            <div><h3>Stagiaire en Observation Industrielle · OCP</h3><p>Dashboard industriel, suivi de donnees capteurs et maintenance predictive.</p></div>
+          </article>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <footer style="padding:2rem 0; text-align:center; border-top:1px solid rgba(255,255,255,0.05); font-size:0.8rem; color:var(--text-muted);">
-    Portfolio développé par Hafsa Ouanad · 2026
+    <section class="section" id="skills">
+      <div class="container skill-layout">
+        <div class="reveal">
+          <div class="eyebrow">Expertise</div>
+          <h2 style="font-size:clamp(2.5rem,5vw,5rem);line-height:0.95;letter-spacing:-0.06em;">Une boite a outils orientee resultat.</h2>
+        </div>
+        <div class="skill-list reveal">
+          <div class="skill"><span class="skill-name">Python & SQL</span><div class="skill-track"><span style="width:92%"></span></div><span class="skill-value">92%</span></div>
+          <div class="skill"><span class="skill-name">Excel VBA</span><div class="skill-track"><span style="width:90%"></span></div><span class="skill-value">90%</span></div>
+          <div class="skill"><span class="skill-name">Data Engineering</span><div class="skill-track"><span style="width:84%"></span></div><span class="skill-value">84%</span></div>
+          <div class="skill"><span class="skill-name">Machine Learning</span><div class="skill-track"><span style="width:82%"></span></div><span class="skill-value">82%</span></div>
+          <div class="skill"><span class="skill-name">Power BI & BI</span><div class="skill-track"><span style="width:88%"></span></div><span class="skill-value">88%</span></div>
+          <div class="skill"><span class="skill-name">IA generative</span><div class="skill-track"><span style="width:80%"></span></div><span class="skill-value">80%</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 20px;" id="education">
+      <div class="container">
+        <div class="section-header reveal">
+          <div><div class="eyebrow">Formation</div><h2>Formation et certifications.</h2></div>
+        </div>
+        <div class="education-grid reveal">
+          <article class="education-card"><div class="eyebrow">2021 - 2026</div><h3>Diplome d'Ingenieur d'Etat</h3><p>Sciences des donnees, Big Data & IA · ENSA Tetouan</p></article>
+          <article class="education-card"><div class="eyebrow">Power BI · SQL · Python</div><h3>Certifications techniques</h3><p>Coursera, Udemy, Cisco et Microsoft</p></article>
+          <article class="education-card"><div class="eyebrow">Langues</div><h3>Arabe · Francais · Anglais</h3><p>Langue maternelle · Courant · Professionnel</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="container contact-grid">
+        <div class="reveal">
+          <div class="eyebrow" style="color:var(--navy)">Travaillons ensemble</div>
+          <h2>Transformons une idee en solution utile.</h2>
+        </div>
+        <div class="contact-actions reveal">
+          <a class="button button-primary" href="mailto:ouanadhafsa@gmail.com">Email</a>
+          <a class="button" href="https://www.linkedin.com/in/hafsa-ouanad-383860301" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="button" href="https://github.com/Hafsawnd" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span>© 2026 Hafsa Ouanad</span>
+      <span>Sallee, Maroc · +212 701 197 785</span>
+    </div>
   </footer>
 
   <script>
-    // Animation Reveal
     const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if(entry.isIntersecting) {
-          entry.target.classList.add('active');
-          // Animer les barres de compétences si visible
-          if(entry.target.querySelectorAll('.skill-progress').length > 0) {
-            entry.target.querySelectorAll('.skill-progress').forEach(el => el.style.width = el.style.width);
-          }
-        }
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add("visible");
       });
-    }, { threshold: 0.1 });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach((item) => observer.observe(item));
 
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-    // Typewriter
-    const typeText = document.querySelector('.hero-typewriter');
-    if(typeText) {
-      const text = typeText.getAttribute('data-text');
-      let i = 0;
-      function type() {
-        if (i < text.length) {
-          typeText.innerHTML += text.charAt(i);
-          i++;
-          setTimeout(type, 100);
-        }
-      }
-      setTimeout(type, 500);
-    }
-
-    // Mobile Nav
-    document.querySelector('.nav-toggle').addEventListener('click', () => {
-      document.querySelector('.nav-links').classList.toggle('open');
+    const menuButton = document.querySelector(".menu-button");
+    const navLinks = document.querySelector(".nav-links");
+    menuButton.addEventListener("click", () => {
+      const open = navLinks.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(open));
     });
-
-    // Smooth Scroll
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', function(e) {
-        e.preventDefault();
-        document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
-        document.querySelector('.nav-links').classList.remove('open');
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
       });
     });
   </script>
