@@ -163,27 +163,32 @@
     }
     .button.primary { border-color: var(--cyan); background: var(--cyan); color: var(--bg); }
     .button:hover { filter: brightness(1.12); transform: translateY(-2px); }
-    .hero-side { align-self: end; padding-bottom: 38px; }
-    .scan {
-      height: 310px;
-      padding: 22px;
+    .hero-side { align-self: center; justify-self: end; width: min(390px, 100%); }
+    .profile-card {
+      padding: 12px;
       border: 1px solid var(--line);
-      background: rgba(13,20,34,0.76);
-      box-shadow: 0 26px 70px rgba(0,0,0,0.24);
-      overflow: hidden;
+      background: linear-gradient(145deg, rgba(17,27,43,0.96), rgba(8,13,23,0.98));
+      box-shadow: 0 28px 80px rgba(0,0,0,0.34);
     }
-    .scan-head { display: flex; justify-content: space-between; color: var(--cyan); font: 0.68rem Consolas, monospace; }
-    .binary {
-      height: 230px;
-      margin-top: 18px;
-      overflow: hidden;
-      color: #466b77;
-      font: 0.58rem/1.45 Consolas, monospace;
-      word-break: break-all;
-      mask-image: linear-gradient(to bottom, black 60%, transparent);
+    .profile-frame { position: relative; height: 450px; overflow: hidden; background: #182332; }
+    .profile-frame::after {
+      content: "";
+      position: absolute;
+      inset: 45% 0 0;
+      background: linear-gradient(transparent, rgba(8,13,23,0.32));
+      pointer-events: none;
     }
-    .cursor { display: inline-block; width: 8px; height: 14px; background: var(--cyan); animation: blink 1s steps(1) infinite; }
-    @keyframes blink { 50% { opacity: 0; } }
+    .profile-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 38%;
+    }
+    .profile-caption { display: flex; align-items: end; justify-content: space-between; gap: 12px; padding: 15px 7px 5px; }
+    .profile-caption strong { display: block; font-size: 0.94rem; }
+    .profile-caption span { color: var(--muted); font: 0.66rem Consolas, monospace; }
+    .profile-caption .availability { color: var(--green); white-space: nowrap; }
 
     .marquee {
       border-top: 1px solid var(--line);
@@ -282,7 +287,8 @@
       .nav.open { display: flex; }
       .menu { display: block; }
       .hero-grid, .flagship-grid, .contact-grid { grid-template-columns: 1fr; }
-      .hero-side { display: none; }
+      .hero-side { justify-self: start; width: min(360px, 100%); margin-top: 12px; }
+      .profile-frame { height: 420px; }
       .metrics { grid-template-columns: repeat(2, 1fr); }
       .metric:nth-child(2) { border-right: 0; }
       .build-grid { grid-template-columns: repeat(2, 1fr); }
@@ -358,10 +364,14 @@
           </div>
         </div>
         <aside class="hero-side reveal">
-          <div class="scan">
-            <div class="scan-head"><span>&gt; SYS.SCAN... OK</span><span>2026</span></div>
-            <div class="binary" id="binary"></div>
-            <div class="mono">&gt; target: H.OUANAD <span class="cursor"></span></div>
+          <div class="profile-card">
+            <div class="profile-frame">
+              <img src="assets/hafsa-portrait.jpg?v=20261227" alt="Portrait professionnel de Hafsa Ouanad">
+            </div>
+            <div class="profile-caption">
+              <div><strong>Hafsa Ouanad</strong><span>INGÉNIEURE D'ÉTAT · BIG DATA & IA</span></div>
+              <span class="availability">● DISPONIBLE</span>
+            </div>
           </div>
         </aside>
       </div>
@@ -503,11 +513,6 @@
       });
     }, { threshold: 0.12 });
     document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
-
-    const binary = document.getElementById("binary");
-    let text = "";
-    for (let i = 0; i < 1700; i++) text += Math.random() > 0.5 ? "1 " : "0 ";
-    binary.textContent = text;
 
     const menu = document.querySelector(".menu");
     const nav = document.querySelector(".nav");
